@@ -1,0 +1,35 @@
+{
+    "name": "apt/craft-twig",
+    "description": "Extend Twig ",
+    "type": "craft-plugin",
+    "version": "1.0.0",
+    "keywords": [
+        "craft",
+        "cms",
+        "craftcms",
+        "craft-plugin",
+        "twig"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "apt",
+            "homepage": "https://apt.no"
+        }
+    ],
+    "require": {
+        "craftcms/cms": "^3.0.9"
+    },
+    "autoload": {
+        "psr-4": {
+          "apt\\twig\\": "src/"
+        }
+    },
+    "extra": {
+        "name": "Twig",
+        "handle": "apt-craft-twig",
+        "hasCpSettings": false,
+        "hasCpSection": false,
+        "class": "apt\\twig\\Twig"
+    }
+}
