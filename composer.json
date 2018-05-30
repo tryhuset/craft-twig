@@ -2,7 +2,7 @@
     "name": "apt/craft-twig",
     "description": "Extend Twig ",
     "type": "craft-plugin",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "keywords": [
         "craft",
         "cms",

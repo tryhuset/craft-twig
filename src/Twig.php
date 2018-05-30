@@ -110,7 +110,7 @@ class Twig extends Plugin
  */
         Craft::info(
             Craft::t(
-                'twig',
+                'apt-craft-twig',
                 '{name} plugin loaded',
                 ['name' => $this->name]
             ),
