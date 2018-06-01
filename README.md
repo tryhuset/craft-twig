@@ -1,12 +1,10 @@
 # Twig plugin for Craft CMS 3.x
 
-Extend Twig 
-
-![Screenshot](resources/img/plugin-logo.png)
+This is a generic plugin to extend Twig in Craft CMS 3
 
 ## Requirements
 
-This plugin requires Craft CMS 3.0.0-beta.23 or later.
+This plugin requires Craft CMS 3.0.9 or later.
 
 ## Installation
 
@@ -15,29 +13,23 @@ To install the plugin, follow these instructions.
 1. Open your terminal and go to your Craft project:
 
         cd /path/to/project
+2. Add the following to `composer.json`
+```
+"repositories": [
+    {
+      "type": "vcs",
+      "url": "https://git1.apt.no/open/craft-twig.git"
+    }
+  ],
+```          
 
-2. Then tell Composer to load the plugin:
+3. Then tell Composer to load the plugin:
 
-        composer require /twig
+        composer require apt/craft-twig
 
 3. In the Control Panel, go to Settings → Plugins and click the “Install” button for Twig.
 
-## Twig Overview
-
--Insert text here-
-
-## Configuring Twig
-
--Insert text here-
-
-## Using Twig
-
--Insert text here-
-
 ## Twig Roadmap
 
-Some things to do, and ideas for potential features:
-
-* Release it
-
-Brought to you by [apt](https://apt.no)
+When releasing patches and functionality, remember to increase version-number in
+`composer.json` and create a similar tag in Gitlab.
