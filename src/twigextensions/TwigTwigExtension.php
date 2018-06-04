@@ -36,6 +36,7 @@ class TwigTwigExtension extends \Twig_Extension
     {
         return [
             new \Twig_SimpleFilter('decimalcount', [$this, 'decimalCount']),
+            new \Twig_SimpleFilter('float', [$this, 'toFloat']),
         ];
     }
 
@@ -43,6 +44,15 @@ class TwigTwigExtension extends \Twig_Extension
     {
         return [
         ];
+    }
+
+    public function toFloat($value)
+    {
+        $val = filter_var($value, FILTER_VALIDATE_FLOAT);
+        if($val){
+            return $val;
+        }
+        return $value;
     }
 
     public function decimalCount($string)
