@@ -38,6 +38,7 @@ class TwigTwigExtension extends \Twig_Extension
             new \Twig_SimpleFilter('decimalcount', [$this, 'decimalCount']),
             new \Twig_SimpleFilter('float', [$this, 'toFloat']),
             new \Twig_SimpleFilter('nl2p', [$this, 'nl2p']),
+            new \Twig_SimpleFilter('word_abbr', [$this, 'abbreviateWords']),
         ];
     }
 
@@ -75,5 +76,27 @@ class TwigTwigExtension extends \Twig_Extension
                 $out.='<p>'.trim($arr[$i]).'</p>';
         }
         return $out;
+    }
+
+    public function abbreviateWords($string, $charcount)
+    {
+        if (strlen($string) <= $charcount) {
+            return trim($string);
+        }
+        $strings = explode(' ', $string);
+        $result = '';
+        if (empty($strings) == false) {
+            foreach ($strings as $word) {
+                if (strlen("$result $word") > $charcount) {
+                    break;
+                }
+                $result .= " $word";
+            }
+            if (strlen($string) > strlen($result)) {
+                $result .= " …";
+            }
+            return trim($result);
+        }
+        return trim($string);
     }
 }
