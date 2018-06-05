@@ -37,6 +37,7 @@ class TwigTwigExtension extends \Twig_Extension
         return [
             new \Twig_SimpleFilter('decimalcount', [$this, 'decimalCount']),
             new \Twig_SimpleFilter('float', [$this, 'toFloat']),
+            new \Twig_SimpleFilter('nl2p', [$this, 'nl2p']),
         ];
     }
 
@@ -62,5 +63,17 @@ class TwigTwigExtension extends \Twig_Extension
       }
       $count = strlen(substr(strrchr($string, "."), 1));
       return intval($count);
+    }
+
+    public function nl2p($str)
+    {
+        $arr=explode("\n",$str);
+        $out='';
+
+        for($i=0;$i<count($arr);$i++) {
+            if(strlen(trim($arr[$i]))>0)
+                $out.='<p>'.trim($arr[$i]).'</p>';
+        }
+        return $out;
     }
 }
