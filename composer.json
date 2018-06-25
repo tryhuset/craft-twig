@@ -31,5 +31,8 @@
         "hasCpSettings": false,
         "hasCpSection": false,
         "class": "apt\\twig\\Twig"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "6.5.8"
     }
 }
