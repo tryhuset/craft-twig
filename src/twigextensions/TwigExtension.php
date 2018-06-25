@@ -12,8 +12,6 @@ namespace apt\twig\twigextensions;
 
 use apt\twig\Twig;
 
-use Craft;
-
 /**
  * Twig can be extended in many ways; you can add extra tags, filters, tests, operators,
  * global variables, and functions. You can even extend the parser itself with

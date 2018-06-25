@@ -2,7 +2,7 @@
 /**
  * Twig plugin for Craft CMS 3.x
  *
- * Extend Twig 
+ * Extend Twig
  *
  * @link      https://apt.no
  * @copyright Copyright (c) 2018 apt
@@ -10,7 +10,7 @@
 
 namespace apt\twig;
 
-use apt\twig\twigextensions\TwigTwigExtension;
+use apt\twig\twigextensions\TwigExtension;
 
 use Craft;
 use craft\base\Plugin;
@@ -77,7 +77,7 @@ class Twig extends Plugin
         self::$plugin = $this;
 
         // Add in our Twig extensions
-        Craft::$app->view->registerTwigExtension(new TwigTwigExtension());
+        Craft::$app->view->registerTwigExtension(new TwigExtension());
 
         // Do something after we're installed
         Event::on(

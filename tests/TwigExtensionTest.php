@@ -1,8 +1,8 @@
 <?php
 
-use apt\twig\twigextensions\TwigTwigExtension as TwigExtension;
+use apt\twig\twigextensions\TwigExtension;
 
-class TwigTwigExtensionTest extends \PHPUnit\Framework\TestCase
+class TwigExtensionTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @test
