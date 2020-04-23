@@ -33,10 +33,10 @@ class TwigExtension extends \Twig_Extension
     public function getFilters()
     {
         return [
-            new \Twig_SimpleFilter('decimalcount', [$this, 'decimalCount']),
-            new \Twig_SimpleFilter('float', [$this, 'toFloat']),
-            new \Twig_SimpleFilter('nl2p', [$this, 'nl2p']),
-            new \Twig_SimpleFilter('word_abbr', [$this, 'abbreviateWords']),
+            new \Twig\TwigFilter('decimalcount', [$this, 'decimalCount']),
+            new \Twig\TwigFilter('float', [$this, 'toFloat']),
+            new \Twig\TwigFilter('nl2p', [$this, 'nl2p'], ['is_safe' => ['html']]),
+            new \Twig\TwigFilter('word_abbr', [$this, 'abbreviateWords']),
         ];
     }
 
