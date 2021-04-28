@@ -11,6 +11,9 @@
 namespace apt\twig\twigextensions;
 
 use apt\twig\Twig;
+use Twig\Extension\AbstractExtension;
+use Twig\TwigFilter;
+use Twig\TwigTest;
 
 /**
  * Twig can be extended in many ways; you can add extra tags, filters, tests, operators,
@@ -23,7 +26,7 @@ use apt\twig\Twig;
  * @package   Twig
  * @since     1.0.0
  */
-class TwigExtension extends \Twig_Extension
+class TwigExtension extends AbstractExtension
 {
     public function getName()
     {
@@ -33,10 +36,11 @@ class TwigExtension extends \Twig_Extension
     public function getFilters()
     {
         return [
-            new \Twig\TwigFilter('decimalcount', [$this, 'decimalCount']),
-            new \Twig\TwigFilter('float', [$this, 'toFloat']),
-            new \Twig\TwigFilter('nl2p', [$this, 'nl2p'], ['is_safe' => ['html']]),
-            new \Twig\TwigFilter('word_abbr', [$this, 'abbreviateWords']),
+            new TwigFilter('js_attribute', [$this, 'jsAttribute']),
+            new TwigFilter('decimalcount', [$this, 'decimalCount']),
+            new TwigFilter('float', [$this, 'toFloat']),
+            new TwigFilter('nl2p', [$this, 'nl2p'], ['is_safe' => ['html']]),
+            new TwigFilter('word_abbr', [$this, 'abbreviateWords']),
         ];
     }
 
@@ -46,6 +50,25 @@ class TwigExtension extends \Twig_Extension
         ];
     }
 
+
+    /**
+     * JSON encodes array and wrap result in soft brackets. It makes it easier to send json-data as props in web components.
+     *
+     * @param  array $var array
+     * @return void
+     */
+    public function jsAttribute($var)
+    {
+        $json = json_encode($var);
+        return "{{$json}}";
+    }
+
+    /**
+     * Cast value to float
+     *
+     * @param  mixed $value
+     * @return float
+     */
     public function toFloat($value)
     {
         $val = filter_var($value, FILTER_VALIDATE_FLOAT);
@@ -55,6 +78,13 @@ class TwigExtension extends \Twig_Extension
         return $value;
     }
 
+
+    /**
+     * Returns number of decimals
+     *
+     * @param  mixed $string
+     * @return integer
+     */
     public function decimalCount($string)
     {
       if (empty($string)) {
@@ -64,6 +94,13 @@ class TwigExtension extends \Twig_Extension
       return intval($count);
     }
 
+
+    /**
+     * Split string on new lines and wrap each part in p-tags.
+     *
+     * @param  mixed $str
+     * @return void
+     */
     public function nl2p($str)
     {
         $arr=explode("\n",$str);
@@ -76,7 +113,17 @@ class TwigExtension extends \Twig_Extension
         return $out;
     }
 
-    public function abbreviateWords($string, $charcount)
+
+
+    /**
+     * Shorten a text to the last whole word and add ellipsis to the end.
+     *
+     * @param  string $string
+     * @param  integer $charcount
+     * @param  string $ellipsis
+     * @return void
+     */
+    public function abbreviateWords($string, $charcount, $ellipsis = ' …')
     {
         if (strlen($string) <= $charcount) {
             return trim($string);
@@ -91,7 +138,7 @@ class TwigExtension extends \Twig_Extension
                 $result .= " $word";
             }
             if (strlen($string) > strlen($result)) {
-                $result .= " …";
+                $result .= $ellipsis;
             }
             return trim($result);
         }
